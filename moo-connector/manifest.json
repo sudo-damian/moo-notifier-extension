@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Moo Notifier",
+  "description": "Local character position alerts for your own Moo Classic account",
+  "version": "0.11.1",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Moo Notifier"
+  },
+  "permissions": [
+    "alarms",
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "background": {
+    "service_worker": "background.mjs",
+    "type": "module"
+  },
+  "optional_host_permissions": [
+    "https://discord.com/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src https://discord.com;"
+  }
+}

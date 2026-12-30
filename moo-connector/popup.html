@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moo Notifier</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.mjs"></script>
+</head>
+<body>
+  <header>
+    <div><h1>Moo Notifier</h1><p>Character position alerts</p></div>
+    <span id="version"></span>
+  </header>
+  <main>
+    <section class="panel">
+      <div class="state-line">
+        <span id="monitor-status" class="pill">Loading</span>
+        <span id="freshness" class="muted"></span>
+      </div>
+      <p id="monitor-note" class="muted"></p>
+      <div id="characters" class="characters"></div>
+      <p id="last-event" class="muted" hidden></p>
+      <button id="toggle" type="button" class="primary" disabled>Start monitoring</button>
+    </section>
+    <section class="panel">
+      <div class="state-line">
+        <h2>Discord</h2>
+        <span id="connection-status" class="pill">Loading</span>
+      </div>
+      <p id="connection-note" class="muted"></p>
+      <details id="settings">
+        <summary>Connection settings</summary>
+        <div class="settings-body">
+          <label for="code">Connection code from /connect</label>
+          <input id="code" type="password" maxlength="1024" autocomplete="off" spellcheck="false" placeholder="Paste your private code">
+          <p>Connecting authorizes alerts containing character name, world, map and coordinates in your shared Discord channel. Other channel members can see them.</p>
+          <button type="button" id="connect" class="primary" disabled>Connect &amp; enable alerts</button>
+          <button type="button" id="disconnect" class="secondary" disabled>Disconnect this profile</button>
+        </div>
+      </details>
+      <p id="feedback" role="status" aria-live="polite"></p>
+    </section>
+    <details class="panel help">
+      <summary>Help &amp; Privacy</summary>
+      <h2>Quick start</h2>
+      <ol>
+        <li>Run /connect in the guild's notifier channel and copy the entire private connection code.</li>
+        <li>Open your logged-in Moo Classic My Accounts page. Open this extension and paste the code in Connection settings.</li>
+        <li>Connect, approve the optional Discord permission, then select Start monitoring.</li>
+        <li>Keep the account tab open and updating. You can close this popup.</li>
+      </ol>
+      <h2>Supported map</h2>
+      <p>Lost Tower (1x), approximate calibration. EXPING means outside the calibrated safe zone, not verified combat. SAFEZONE means inside it. Entry suggests death, but walking into town also triggers an alert. UNKNOWN maps do not trigger alerts.</p>
+      <h2>Privacy</h2>
+      <p>The extension reads visible character cards and timing/status metadata from the page's existing updates. It does not read passwords, cookies or response bodies, does not retain or send account login names, and makes no additional game requests. Only permitted alert fields and your Discord mention are sent directly to Discord. Discord and anyone with access to the channel can see the alerts.</p>
+      <p>The private connection code is kept in the extension's session storage, not synced. Restarting the browser or reloading the extension may require reconnecting. Never share the code.</p>
+      <h2>Multiple accounts &amp; recovery</h2>
+      <p>Use one browser profile for each separate Moo login. Each profile is independent. A member can reuse the same valid code in their own profiles. Running /connect again or /disconnect on Discord can invalidate the previous code in all profiles.</p>
+      <p>If monitoring pauses, check that the correct account tab is open and receiving live updates. Start again after navigation or reload. If Discord rejects a code, reconnect while monitoring is stopped; update other profiles if the code was replaced. Disconnect this profile clears its local code and Discord permission. Use /disconnect on Discord to revoke the actual webhook.</p>
+    </details>
+  </main>
+</body>
+</html>
